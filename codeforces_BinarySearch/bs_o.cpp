@@ -1,4 +1,5 @@
 #include <bits/stdc++.h>
+using namespace std;
 //claude --resume 156c2da0-66a2-4126-823b-e0831d72f671
 using namespace std;
 
@@ -270,22 +271,20 @@ const int d8i[8] = { -1, -1, 0, 1, 1, 1, 0, -1}, d8j[8] = {0, 1, 1, 1, 0, -1, -1
 const int kni[8] = { +2, +2, -2, -2, 1, -1, 1, -1}, knj[8] = {1, -1, 1, -1, 2, 2, -2, -2};
 
 // --- CORE LOGIC ---
-bool check(ll mid,ll k)
-{
-    ll cnt=0;
-    ll s = k;           
-    while( k>10)
-    {   k -= mid;
-        cnt+=mid;
-        if(k>=10){    
-            ll p = k/10;    
-            k -= p;   
-        }  
+bool check(ll mid , ll n){
+
+    ll c = n;
+    ll v = 0 , p  = 0;
+    while(n > 0 && n > 10){
+        n -= mid;
+        v += mid;
+        if(n >= 10){
+            p  = n/10;
+            n -= p ;
+        }
     }
-    cnt+=k;
-    if(cnt>=s/2)
-        return true;
-    return false;
+    v += n;
+    return (v*2 >= c);
 }
 void solve()
 {
@@ -304,5 +303,8 @@ void solve()
 }
 int main() 
 {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
     solve();
 }

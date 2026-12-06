@@ -1,61 +1,47 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define ll long long int
-#define For(n) for(int i = 0;i < n;i++)
-
-bool check(ll mid,vector<ll>pa,vector<ll>pb,ll n)
+bool check(long long int k,long long int h,map<long long int,long long int> m)
 {
-    ll x=(mid+n)-(mid+n)/4;
-    ll sum_a=(min(x,mid)*100)+pa[max(0LL,x-mid)];
-    ll sum_b=pb[min(n,x)];
-
-    return sum_a>=sum_b;
+    long long int s=0;
+    for (auto it = m.begin(); it != m.end(); ++it) {
+        s += it->second / k;
+    }
+    if(s>=h){
+        return true;
+    }
+    return false;
 }
-int bs(vector<ll> pa,vector<ll>pb,ll n)
+long long int bs(long long int n,long long int m,map<long long int,long long int> mp)
 {
-    int l=0;
-    int r=1e9;
+    long long int l=0;
+    long long int r=1e18;
     while(l<r)
     {
-        int  mid=l+(r-l)/2;
-        if(check(mid,pa,pb,n))
-            r=mid-1;
+        long long int mid=l+(r-l)/2;
+        if(!(check(mid,n,mp)))
+            r=mid;
         else
             l=mid+1;
     }
-    return l;
+    return l-1;
 }
-int main() 
+int main()
 {
-    ll t;
-    cin>>t;
-    while(t--)
-    {
-        ll n;
-        cin>>n;
-        vector<ll> a(n),b(n),pa(n),pb(n);
-        For(n){
-            cin>>a[i];
-        }
-        For(n)
-        {
-            cin>>b[i];
-        }
-        pa[0]=0;
-        pa[1]=a[0];
-        pb[0]=0;
-        pb[1]=b[0];
-        sort(a.begin(),a.end(),greater<int>());
-        sort(b.begin(),b.end(),greater<int>());
-        for (int i = 2; i < n; i++)
-        {
-            pa[i]=pa[i-1]+a[i];
-        }
-        for (int i = 2; i < n; i++)
-        {
-            pb[i]=pb[i-1]+b[i];
-        }
-        cout<<bs(pb,pa,n)<<endl;
-    }
-}  
+
+            long long int n,m;
+            cin>>n>>m;
+            vector<long long int> v(m);
+            for (long long int i = 0; i < m; i++) {
+                cin>>v[i];
+            }
+            sort(v.begin(),v.end());
+            map<long long int,long long int> mp;
+            for (long long int i = 0; i < m; i++) {
+                mp[v[i]]++;
+            }
+            if(n>m)
+                cout<<0<<endl;
+            else
+                cout<<bs(n,m,mp)<<endl;
+}
