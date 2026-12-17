@@ -1,7 +1,9 @@
 #include <bits/stdc++.h>
 //claude --resume 156c2da0-66a2-4126-823b-e0831d72f671
 using namespace std;
+#define ll long long int
 
+<<<<<<< HEAD
 #define endl "\n"
 #define ms(arr, v) memset(arr, v, sizeof(arr))
 #define mp make_pair
@@ -29,6 +31,12 @@ typedef pair<ll, ll> pii;
 #define F_ORC(...) GET5(__VA_ARGS__, F_OR4, F_OR3, F_OR2, F_OR1)
 #define FOR(...) F_ORC(__VA_ARGS__)(__VA_ARGS__)
 #define EACH(x, a) for (auto& x: a)
+=======
+bool check(ll mid)
+{
+    
+}
+>>>>>>> 7b8e2c799201601f76f06b7772251a7b4196b38d
 
 ll FIRSTTRUE(function<bool(ll)> f, ll lb, ll rb) {
     while (lb < rb) {
@@ -78,6 +86,7 @@ ll getmin(ll l, ll r, ll (*check)(ll)) {
 #define DEBUG_TEMPLATE_CPP
 namespace __DEBUG_UTIL__
 {
+<<<<<<< HEAD
 using namespace std;
 void print(const char *x) { cerr << x; }
 void print(bool x) { cerr << (x ? "T" : "F"); }
@@ -313,4 +322,7 @@ int main() {
         // freopen("output.txt", "w", stdout);
     #endif
         solve();
+=======
+    solve();
+>>>>>>> 7b8e2c799201601f76f06b7772251a7b4196b38d
 }
