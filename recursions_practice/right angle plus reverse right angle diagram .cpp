@@ -15,9 +15,9 @@ void star(ll n , ll idx = 0)
 {
     if(idx == n)
         return;
-    print(idx);
-    star(n , idx + 1);
     print(idx + 1);
+    star(n , idx + 1);
+    print(idx);
 }
 
 void solve() {
