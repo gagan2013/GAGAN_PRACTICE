@@ -8,6 +8,7 @@ void print(ll n)
     {
         cout<<" *";
     }
+    cout<<endl;
 }
 
 void star(ll n)
@@ -16,7 +17,7 @@ void star(ll n)
         return;
     print(n);
     star(n-1);
-    print(n);
+    print(n+1);
 }
 
 void solve() {
