@@ -12,7 +12,7 @@ void solve() {
     cin>>n;
     vector<ll> v(n);
     for (int i = 0; i < n; i++) {
-        cin>>v[i];
+        v[i]=i+1;
     }
     cout<<arraySum(0,n,v)<<endl;
 }
